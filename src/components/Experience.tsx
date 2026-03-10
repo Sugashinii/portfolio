@@ -13,6 +13,14 @@ const experiences = [
         tech: ["Node.js", "Express", "REST APIs"],
     },
     {
+        role: "Web Developer Intern",
+        company: "Heleyon Technologies",
+        location: "Tirunelveli",
+        period: "May 2025 – Nov 2025",
+        description: "Worked on web development projects using modern frontend technologies. Contributed to building responsive and user-friendly web interfaces.",
+        tech: ["React.js", "JavaScript", "Tailwind CSS"],
+    },
+    {
         role: "Full Stack Training",
         company: "Digisailor",
         location: "Tirunelveli",
