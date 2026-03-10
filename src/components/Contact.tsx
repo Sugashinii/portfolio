@@ -9,22 +9,42 @@ export default function Contact() {
     const formRef = useRef<HTMLFormElement>(null);
     const [loading, setLoading] = useState(false);
     const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+    const [formData, setFormData] = useState({
+        name: "",
+        email: "",
+        message: "",
+    });
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        const { name, value } = e.target;
+        setFormData((prev) => ({
+            ...prev,
+            [name]: value,
+        }));
+    };
 
     const sendEmail = (e: React.FormEvent) => {
         e.preventDefault();
         setLoading(true);
 
+        const templateParams = {
+            name: formData.name,
+            email: formData.email,
+            message: formData.message,
+        };
+
         emailjs
-            .sendForm(
+            .send(
                 "service_0cbmi06",
                 "template_lq120f8",
-                formRef.current!,
+                templateParams,
                 "CxjrzsO_Lt0F6Mevb"
             )
             .then(
                 () => {
                     setLoading(false);
                     setStatus("success");
+                    setFormData({ name: "", email: "", message: "" });
                     formRef.current?.reset();
                     setTimeout(() => setStatus("idle"), 5000);
                 },
@@ -70,10 +90,12 @@ export default function Contact() {
                                     </label>
                                     <input
                                         type="text"
-                                        name="user_name"
-                                        id="user_name"
+                                        name="name"
+                                        id="name"
                                         required
-                                        placeholder="John Doe"
+                                        value={formData.name}
+                                        onChange={handleChange}
+                                        placeholder="Your Beautiful Name"
                                         className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/20 focus:outline-none focus:border-accent-purple/50 focus:ring-1 focus:ring-accent-purple/50 transition-all"
                                     />
                                 </div>
@@ -83,10 +105,12 @@ export default function Contact() {
                                     </label>
                                     <input
                                         type="email"
-                                        name="user_email"
-                                        id="user_email"
+                                        name="email"
+                                        id="email"
                                         required
-                                        placeholder="john@example.com"
+                                        value={formData.email}
+                                        onChange={handleChange}
+                                        placeholder="yourprofessional@gmail.com"
                                         className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/20 focus:outline-none focus:border-accent-purple/50 focus:ring-1 focus:ring-accent-purple/50 transition-all"
                                     />
                                 </div>
@@ -101,6 +125,8 @@ export default function Contact() {
                                     id="message"
                                     required
                                     rows={5}
+                                    value={formData.message}
+                                    onChange={handleChange}
                                     placeholder="Tell me about your project, timeline, budget..."
                                     className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/20 focus:outline-none focus:border-accent-purple/50 focus:ring-1 focus:ring-accent-purple/50 transition-all resize-none"
                                 />

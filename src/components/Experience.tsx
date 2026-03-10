@@ -14,7 +14,7 @@ const experiences = [
     },
     {
         role: "Web Developer Intern",
-        company: "Heleyon Technologies",
+        company: "Heleyone Technologies",
         location: "Tirunelveli",
         period: "May 2025 – Nov 2025",
         description: "Worked on web development projects using modern frontend technologies. Contributed to building responsive and user-friendly web interfaces.",
