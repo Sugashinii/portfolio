@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Github, ExternalLink } from "lucide-react";
+import { Github, ExternalLink, ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 const projects = [
     {
@@ -83,6 +84,21 @@ export default function Projects() {
                         </motion.a>
                     ))}
                 </div>
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, delay: 0.3 }}
+                    className="flex justify-center mt-16"
+                >
+                    <Link
+                        href="/projects"
+                        className="group px-8 py-4 bg-white/5 border border-white/10 text-white rounded-full font-bold flex items-center justify-center gap-2 hover:bg-white/10 transition-all duration-300"
+                    >
+                        View All Projects
+                        <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform text-accent-emerald" />
+                    </Link>
+                </motion.div>
             </div>
         </section>
     );
